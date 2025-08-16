@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake Plus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="menu" class="screen active">
+            <h1 class="neon-title">NEON SNAKE PLUS</h1>
+            <div class="menu-buttons">
+                <button class="neon-button" onclick="startGame('classic')">Classic Mode</button>
+                <button class="neon-button" onclick="startGame('survival')">Survival Mode</button>
+                <button class="neon-button" onclick="startGame('timeattack')">Time Attack</button>
+                <button class="neon-button" onclick="showHighScores()">High Scores</button>
+                <button class="neon-button" onclick="toggleSound()" id="soundToggle">🔊 Sound ON</button>
+            </div>
+        </div>
+
+        <div id="game" class="screen">
+            <div id="gameUI">
+                <div id="scoreDisplay">Score: <span id="score">0</span></div>
+                <div id="modeDisplay">Mode: <span id="currentMode">Classic</span></div>
+                <div id="timeDisplay" style="display:none;">Time: <span id="timer">60</span>s</div>
+                <div id="livesDisplay" style="display:none;">Lives: <span id="lives">3</span></div>
+                <button id="pauseBtn" onclick="togglePause()">Pause</button>
+            </div>
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div id="powerUpIndicator"></div>
+        </div>
+
+        <div id="gameOver" class="screen">
+            <h2 class="neon-title">GAME OVER</h2>
+            <div id="finalScore">Final Score: <span id="finalScoreValue">0</span></div>
+            <div class="menu-buttons">
+                <button class="neon-button" onclick="restartGame()">Play Again</button>
+                <button class="neon-button" onclick="showMenu()">Main Menu</button>
+            </div>
+        </div>
+
+        <div id="highScores" class="screen">
+            <h2 class="neon-title">HIGH SCORES</h2>
+            <div id="scoresTable">
+                <div class="score-category">
+                    <h3>Classic Mode</h3>
+                    <div id="classicScores"></div>
+                </div>
+                <div class="score-category">
+                    <h3>Survival Mode</h3>
+                    <div id="survivalScores"></div>
+                </div>
+                <div class="score-category">
+                    <h3>Time Attack</h3>
+                    <div id="timeattackScores"></div>
+                </div>
+            </div>
+            <button class="neon-button" onclick="showMenu()">Back to Menu</button>
+        </div>
+
+        <div id="pauseScreen" class="screen">
+            <h2 class="neon-title">PAUSED</h2>
+            <div class="menu-buttons">
+                <button class="neon-button" onclick="togglePause()">Resume</button>
+                <button class="neon-button" onclick="showMenu()">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="controls">
+        <p>Use ARROW KEYS or WASD to control the snake</p>
+        <p>Collect power-ups for special abilities!</p>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
